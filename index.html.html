@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Technology — تجميعات PC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="ChatGPT_Image_Apr_25__2026__08_30_33_AM.png" alt="Infinite Technology" onerror="this.style.display='none'">
+    <span class="text-gradient nav-brand">Infinite Technology</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">التجميعات</a></li>
+    <li><a href="#sigma-offers" class="nav-highlight">🔥 عروض INFINTE TEC </a></li>
+    <li><a href="#builder">ابني جهازك</a></li>
+    <li><a href="#pc-builder-section" class="nav-accent">🔧 جمّع قطعك</a></li>
+    <li><a href="#reviews">آراء العملاء</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 السلة
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 سلة الشراء</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <div>🛒</div>
+      <p>السلة فاضية<br><small>اضف تجميعات من المتجر</small></p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>الإجمالي:</span>
+      <span id="cartTotal">0 جنيه</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">إتمام الطلب →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ تم الإضافة للسلة</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-visual">PC</div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> أفضل تجميعات في مصر</div>
+    <h1>تجميعات PC<br><span class="grad">بأعلى أداء</span><br>وأفضل سعر</h1>
+    <p>تجميعات مخصصة للجيمنج، المونتاج، والبرمجة. كل جهاز يتم تجميعه بدقة واختباره قبل التسليم.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">تصفح التجميعات</a>
+      <a href="#builder" class="btn-secondary">ابني جهازك</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">جهاز تم تسليمه</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">تقييم العملاء</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24h</div>
+    <div class="stat-label">ضمان الاستبدال</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-header">
+    <span class="section-tag">الأقسام</span>
+    <h2>اختار نوع جهازك</h2>
+    <p>تجميعات متخصصة لكل استخدام</p>
+  </div>
+  <div class="categories-grid" id="categoriesGrid"></div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <span class="section-tag">التجميعات</span>
+    <h2>أحدث التجميعات المتاحة</h2>
+    <p>كل تجميعة مختبرة ومعها ضمان</p>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="setFilter(this,'all')">الكل</button>
+    <button class="filter-tab" onclick="setFilter(this,'gaming')">جيمنج</button>
+    <button class="filter-tab" onclick="setFilter(this,'editing')">مونتاج</button>
+    <button class="filter-tab" onclick="setFilter(this,'office')">أوفيس</button>
+    <button class="filter-tab" onclick="setFilter(this,'ai')">🤖 AI & برمجة</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- BUILDER CTA -->
+<section id="builder">
+  <div class="builder-cta">
+    <h2>ابني تجميعتك <span class="text-gradient">بنفسك</span></h2>
+    <p>اختار الكومبوننتس اللي تناسب ميزانيتك واحتياجك</p>
+    <div class="builder-steps">
+      <div class="build-step">
+        <div class="step-num">1</div>
+        <h4>حدد الميزانية</h4>
+        <p>قولنا كام عندك وإيه هدفك من الجهاز</p>
+      </div>
+      <div class="build-step">
+        <div class="step-num">2</div>
+        <h4>اختار المكونات</h4>
+        <p>Processor, GPU, RAM, Storage</p>
+      </div>
+      <div class="build-step">
+        <div class="step-num">3</div>
+        <h4>تأكيد وتجميع</h4>
+        <p>بنتأكد من التوافق ونبدأ التجميع</p>
+      </div>
+      <div class="build-step">
+        <div class="step-num">4</div>
+        <h4>اختبار وتسليم</h4>
+        <p>Stress test كامل قبل التسليم</p>
+      </div>
+    </div>
+    <a href="https://wa.me/201061864303?text=عايز أبني تجميعة PC مخصصة" class="btn-primary" target="_blank">ابدأ دلوقتي عبر واتساب 💬</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header">
+    <span class="section-tag">آراء العملاء</span>
+    <h2>عملاؤنا بيتكلموا</h2>
+    <p>أكتر من 500 عميل سعيد</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">جهاز تحفة، بيشتغل بسلاسة تامة. خدمة الأفتر سيلز ممتازة ومتعاونين جداً. أنصح كل أصحابي بيهم.</p>
+      <div class="reviewer"><div class="reviewer-avatar">أح</div><div><div class="reviewer-name">أحمد محمود</div><div class="reviewer-date">مارس 2025</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">اشتريت تجميعة جيمنج وده أحسن استثمار عملته. الجهاز بيشغل كل الألعاب الحديثة على أعلى إعدادات.</p>
+      <div class="reviewer"><div class="reviewer-avatar">مح</div><div><div class="reviewer-name">محمد حسين</div><div class="reviewer-date">فبراير 2025</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">للمونتاج العالي. الجهاز بيعمل render للمشاريع الكبيرة في وقت قياسي. استلام سريع وتغليف ممتاز.</p>
+      <div class="reviewer"><div class="reviewer-avatar">سا</div><div><div class="reviewer-name">سارة علي</div><div class="reviewer-date">يناير 2025</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PC BUILDER SECTION ===================== -->
+<section id="pc-builder-section">
+  <div class="section-header">
+    <span class="section-tag">🔧 جمّع قطعك</span>
+    <h2>ابني تجميعتك من الصفر</h2>
+    <p>اختار كل قطعة بسعرها الحقيقي من Sigma Computer وشوف الإجمالي فوراً</p>
+  </div>
+
+  <div id="pc-builder-app">
+
+    <!-- PART ROWS -->
+    <div id="builder-rows">
+
+      <!-- PROCESSOR -->
+      <div class="builder-part-row">
+        <div class="part-icon">⚙️</div>
+        <div class="part-label">
+          <span class="part-cat">المعالج (CPU)</span>
+          <span class="part-brand" id="cpu-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="cpu-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار المعالج —</option>
+          <optgroup label="Intel">
+            <option value="8400" data-name="Intel Core Ultra 5 225 — 10 Cores / 4.2GHz / LGA1851">Intel Core Ultra 5 225 — 10C / 4.2GHz — 8,400 جنيه</option>
+            <option value="10500" data-name="Intel Core Ultra 5 245KF — 14 Cores / 5.2GHz / LGA1851">Intel Core Ultra 5 245KF — 14C / 5.2GHz — 10,500 جنيه</option>
+            <option value="17350" data-name="Intel Core i7-14700F — 20 Cores / 5.4GHz / LGA1700">Intel Core i7-14700F — 20C / 5.4GHz — 17,350 جنيه</option>
+          </optgroup>
+          <optgroup label="AMD">
+            <option value="3450" data-name="AMD Ryzen 5 3600 — 6C/12T / 4.2GHz / AM4">AMD Ryzen 5 3600 — 6C / 4.2GHz — 3,450 جنيه</option>
+            <option value="7350" data-name="AMD Ryzen 5 7500F — 6C/12T / 5.0GHz / AM5">AMD Ryzen 5 7500F — 6C / 5.0GHz — 7,350 جنيه</option>
+            <option value="8860" data-name="AMD Ryzen 5 7600 — 6C/12T / 5.1GHz / AM5">AMD Ryzen 5 7600 — 6C / 5.1GHz — 8,860 جنيه</option>
+            <option value="13199" data-name="AMD Ryzen 5 7500X3D — 6C / 5.0GHz / AM5 (3D V-Cache)">AMD Ryzen 5 7500X3D — 6C / 5.0GHz 3D V-Cache — 13,199 جنيه</option>
+            <option value="15499" data-name="AMD Ryzen 5 9600X — 6C/12T / 5.4GHz / AM5 (Zen 5)">AMD Ryzen 5 9600X — 6C / 5.4GHz Zen 5 — 15,499 جنيه</option>
+            <option value="23000" data-name="AMD Ryzen 7 7800X3D — 8C/16T / 5.0GHz / AM5 (3D V-Cache)">AMD Ryzen 7 7800X3D — 8C / 5.0GHz 3D V-Cache — 23,000 جنيه</option>
+            <option value="32500" data-name="AMD Ryzen 9 7950X3D — 16C/32T / 5.7GHz / AM5 (3D V-Cache)">AMD Ryzen 9 7950X3D — 16C / 5.7GHz 3D V-Cache — 32,500 جنيه</option>
+            <option value="40600" data-name="AMD Ryzen 9 9950X3D — 16C/32T / 5.7GHz / AM5 (Zen 5)">AMD Ryzen 9 9950X3D — 16C / 5.7GHz Zen 5 — 40,600 جنيه</option>
+          </optgroup>
+        </select>
+        <div class="part-price" id="cpu-price">—</div>
+      </div>
+
+      <!-- GPU -->
+      <div class="builder-part-row">
+        <div class="part-icon">🎮</div>
+        <div class="part-label">
+          <span class="part-cat">كارت الشاشة (GPU)</span>
+          <span class="part-brand" id="gpu-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="gpu-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار كارت الشاشة —</option>
+          <optgroup label="🟢 NVIDIA RTX 50 Series (Blackwell) — الجيل الجديد">
+            <option value="20499" data-name="NVIDIA RTX 5060 8GB GDDR7 — MSI Gaming OC (Blackwell)">RTX 5060 8GB GDDR7 — 20,499 جنيه</option>
+            <option value="30999" data-name="NVIDIA RTX 5060 Ti 16GB GDDR7 — ASUS PRIME OC (Blackwell)">RTX 5060 Ti 16GB GDDR7 — 30,999 جنيه</option>
+            <option value="38999" data-name="NVIDIA RTX 5070 12GB GDDR7 — Palit Gaming OC (Blackwell)">RTX 5070 12GB GDDR7 — 38,999 جنيه</option>
+            <option value="42750" data-name="NVIDIA RTX 5070 12GB GDDR7 — ASUS PRIME OC (Blackwell)">RTX 5070 12GB GDDR7 — ASUS PRIME — 42,750 جنيه</option>
+            <option value="60000" data-name="NVIDIA RTX 5070 Ti 16GB GDDR7 — ASUS TUF Gaming OC (Blackwell)">RTX 5070 Ti 16GB GDDR7 — 60,000 جنيه</option>
+            <option value="88500" data-name="NVIDIA RTX 5080 16GB GDDR7 — GIGABYTE Gaming OC (Blackwell)">RTX 5080 16GB GDDR7 — 88,500 جنيه</option>
+            <option value="199999" data-name="NVIDIA RTX 5090 32GB GDDR7 — GIGABYTE Gaming OC (Blackwell)">RTX 5090 32GB GDDR7 — 199,999 جنيه</option>
+            <option value="215000" data-name="NVIDIA RTX 5090 32GB GDDR7 — AORUS Master (Blackwell)">RTX 5090 32GB GDDR7 — AORUS Master — 215,000 جنيه</option>
+          </optgroup>
+          <optgroup label="🟢 NVIDIA RTX 40 Series — الجيل السابق">
+            <option value="20999" data-name="NVIDIA RTX 4060 Ti 8GB GDDR6 — Gigabyte Gaming OC">RTX 4060 Ti 8GB GDDR6 — 20,999 جنيه</option>
+            <option value="35900" data-name="NVIDIA RTX 4070 Super 12GB GDDR6">RTX 4070 Super 12GB GDDR6X — 35,900 جنيه</option>
+            <option value="57000" data-name="NVIDIA RTX 4080 Super 16GB GDDR6">RTX 4080 Super 16GB GDDR6X — 57,000 جنيه</option>
+            <option value="110000" data-name="NVIDIA RTX 4090 24GB GDDR6 — ZOTAC Trinity OC">RTX 4090 24GB GDDR6X — 110,000 جنيه</option>
+          </optgroup>
+          <optgroup label="🔴 AMD RX 9000 Series (RDNA 4) — الجيل الجديد">
+            <option value="33500" data-name="AMD Radeon RX 9600 16GB GDDR6 — ASUS PRIME OC (RDNA 4)">RX 9600 16GB GDDR6 — 33,500 جنيه</option>
+            <option value="38499" data-name="AMD Radeon RX 9800 XT 16GB GDDR6 — ASUS PRIME OC (RDNA 4)">RX 9800 XT 16GB GDDR6 — 38,499 جنيه</option>
+            <option value="43000" data-name="AMD Radeon RX 9900 XT 16GB GDDR6 — Sapphire PULSE (RDNA 4)">RX 9900 XT 16GB — Sapphire PULSE — 43,000 جنيه</option>
+          </optgroup>
+          <optgroup label="🔴 AMD RX 7000 Series (RDNA 3)">
+            <option value="37500" data-name="AMD Radeon RX 7900 XT 20GB GDDR6 — Sapphire (RDNA 3)">RX 7900 XT 20GB GDDR6 — 37,500 جنيه</option>
+            <option value="54000" data-name="AMD Radeon RX 7900 XTX 24GB GDDR6 — Sapphire NITRO+ (RDNA 3)">RX 7900 XTX 24GB GDDR6 — 54,000 جنيه</option>
+          </optgroup>
+        </select>
+        <div class="part-price" id="gpu-price">—</div>
+      </div>
+
+      <!-- RAM -->
+      <div class="builder-part-row">
+        <div class="part-icon">💾</div>
+        <div class="part-label">
+          <span class="part-cat">الرامات (RAM)</span>
+          <span class="part-brand" id="ram-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="ram-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار الرامات —</option>
+          <optgroup label="DDR4">
+            <option value="4750" data-name="PNY Performance 16GB DDR4 3200MHz — Desktop">16GB DDR4 3200MHz (PNY) — 4,750 جنيه</option>
+          </optgroup>
+          <optgroup label="DDR5">
+            <option value="6799" data-name="Kingston Fury Beast 16GB DDR5 5600MHz RGB">16GB DDR5 5600MHz (Kingston Fury) — 6,799 جنيه</option>
+            <option value="25500" data-name="Patriot Viper Elite 5 48GB DDR5 6400MHz RGB">48GB DDR5 6400MHz (Patriot Viper) — 25,500 جنيه</option>
+          </optgroup>
+        </select>
+        <div class="part-price" id="ram-price">—</div>
+      </div>
+
+      <!-- STORAGE -->
+      <div class="builder-part-row">
+        <div class="part-icon">💿</div>
+        <div class="part-label">
+          <span class="part-cat">التخزين (Storage)</span>
+          <span class="part-brand" id="storage-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="storage-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار التخزين —</option>
+          <optgroup label="SATA SSD">
+            <option value="3800" data-name="PNY CS900 500GB SATA III 2.5 inch SSD">500GB SATA SSD (PNY CS900) — 3,800 جنيه</option>
+            <option value="4500" data-name="Crucial BX500 500GB SSD SATA 2.5 inch">500GB SATA SSD (Crucial BX500) — 4,500 جنيه</option>
+          </optgroup>
+          <optgroup label="NVMe M.2">
+            <option value="5700" data-name="PNY CS2230 1TB NVMe M.2 PCIe Gen3 — 3300MB/s">1TB NVMe Gen3 (PNY CS2230) — 5,700 جنيه</option>
+            <option value="7300" data-name="WD Black SN770 1TB PCIe Gen4 — 5150MB/s">1TB NVMe Gen4 (WD Black SN770) — 7,300 جنيه</option>
+            <option value="12100" data-name="Lexar NQ790 2TB PCIe Gen4 NVMe — 7000MB/s">2TB NVMe Gen4 (Lexar NQ790) — 12,100 جنيه</option>
+          </optgroup>
+        </select>
+        <div class="part-price" id="storage-price">—</div>
+      </div>
+
+      <!-- CASE -->
+      <div class="builder-part-row">
+        <div class="part-icon">🖥️</div>
+        <div class="part-label">
+          <span class="part-cat">الكيسة (Case)</span>
+          <span class="part-brand" id="case-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="case-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار الكيسة —</option>
+          <option value="1450" data-name="Antec NX2455 — 4 ARGB Fans + 550W PSU مضمون">Antec NX2455 + 550W PSU — 1,450 جنيه</option>
+          <option value="1800" data-name="Phantom Storm X Micro ATX — 4 Fan + PSU مدمج">Phantom Storm X Micro ATX + PSU — 1,800 جنيه</option>
+          <option value="2500" data-name="Antec NX600 — Mid Tower + Atom 650W 80+ Bronze">Antec NX600 + Atom 650W Bronze — 2,500 جنيه</option>
+        </select>
+        <div class="part-price" id="case-price">—</div>
+      </div>
+
+      <!-- PSU -->
+      <div class="builder-part-row">
+        <div class="part-icon">⚡</div>
+        <div class="part-label">
+          <span class="part-cat">الباور سبلاى (PSU)</span>
+          <span class="part-brand" id="psu-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="psu-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار الباور سبلاى (اختياري لو الكيسة فيها) —</option>
+          <option value="0" data-name="مدمج مع الكيسة">✅ مدمج مع الكيسة — 0 جنيه</option>
+          <option value="3500" data-name="Aerocool LUX 550W 80+ Bronze">Aerocool LUX 550W Bronze — 3,500 جنيه</option>
+          <option value="5200" data-name="MSI MAG A750BN 750W PCIe 5 80+ Bronze">MSI MAG A750BN 750W Bronze — 5,200 جنيه</option>
+          <option value="6299" data-name="Seasonic Focus GX-750 750W 80+ Gold">Seasonic Focus GX-750W Gold — 6,299 جنيه</option>
+          <option value="9599" data-name="Lian Li Edge 1000W 80+ Platinum Full Modular">Lian Li Edge 1000W Platinum — 9,599 جنيه</option>
+        </select>
+        <div class="part-price" id="psu-price">—</div>
+      </div>
+
+    </div><!-- end builder-rows -->
+
+    <!-- TOTAL BOX -->
+    <div id="builder-total-box">
+      <div class="builder-total-row">
+        <div>
+          <p class="builder-total-label">الإجمالي التقديري (أسعار Sigma Computer)</p>
+          <div id="builder-total-price" class="builder-total-price">0 جنيه</div>
+        </div>
+        <button id="builder-order-btn" class="builder-order-btn" onclick="orderBuild()">
+          💬 اطلب تجميعتك عبر واتساب
+        </button>
+      </div>
+      <div id="builder-summary" class="builder-summary">
+        <p class="builder-summary-label">📋 ملخص الاختيارات:</p>
+        <div id="builder-summary-list" class="builder-summary-list"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== SIGMA OFFERS SECTION ===================== -->
+<section id="sigma-offers">
+  <div class="section-header">
+    <span class="section-tag">🔥 عروض INFINTE TECNOLOGE</span>
+    <h2>تجميعات جاهزة من INFINTE TECNOLOGE</h2>
+    <p> INFINTE TECNOLOGE — 2026</p>
+  </div>
+
+  <!-- Filter tabs -->
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="sigmaFilter(this,'all')">الكل</button>
+    <button class="filter-tab" onclick="sigmaFilter(this,'entry')">⚡ مبتدئ</button>
+    <button class="filter-tab" onclick="sigmaFilter(this,'mid')">🎮 متوسط</button>
+    <button class="filter-tab" onclick="sigmaFilter(this,'high')">🚀 عالي الأداء</button>
+    <button class="filter-tab" onclick="sigmaFilter(this,'ultra')">👑 الترا</button>
+  </div>
+
+  <div id="sigmaGrid" class="sigma-grid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <p class="text-gradient footer-brand-title">Infinite Technology</p>
+      <p>متخصصون في تجميع وتوريد أجهزة الكمبيوتر عالية الأداء. Collect. Connect. Create Together.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#products">التجميعات</a></li>
+        <li><a href="#builder">ابني جهازك</a></li>
+        <li><a href="#categories">الأقسام</a></li>
+        <li><a href="#reviews">التقييمات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الدعم</h4>
+      <ul>
+        <li><a href="#">الضمان والصيانة</a></li>
+        <li><a href="#">سياسة الاستبدال</a></li>
+        <li><a href="#">الشحن والتوصيل</a></li>
+        <li><a href="#">الأسئلة الشائعة</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="https://wa.me/201061864303" target="_blank">💬 واتساب</a></li>
+        <li><a href="#">📘 فيسبوك</a></li>
+        <li><a href="#">📸 انستجرام</a></li>
+        <li><a href="#">✉️ info@infinite-tec.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Infinite Technology. جميع الحقوق محفوظة.</p>
+    <p>صُنع بـ ❤️ في مصر</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
