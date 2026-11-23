@@ -20,6 +20,18 @@ body {
   color: var(--text);
   overflow-x: hidden;
 }
+.page-background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.18;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 900ms ease;
+}
+.page-background-video.is-hidden { opacity: 0; }
 
 /* GRID BG */
 body::before {
@@ -196,22 +208,6 @@ nav {
   display: inline-block;
 }
 .btn-secondary:hover { border-color: var(--blue); }
-.hero-visual {
-  position: absolute;
-  left: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 0;
-  opacity: 0.06;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 220px;
-  font-weight: 700;
-  color: var(--purple);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-}
-
 /* STATS */
 .stats {
   display: grid;
@@ -305,10 +301,6 @@ section { position: relative; z-index: 1; padding: 90px 5%; }
 .product-img {
   height: 200px;
   background: var(--dark3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 72px;
   position: relative;
   overflow: hidden;
 }
@@ -611,16 +603,6 @@ footer {
   padding: 14px 0;
   border-bottom: 1px solid var(--card-border);
 }
-.cart-item-icon {
-  width: 56px; height: 56px;
-  background: var(--dark3);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  flex-shrink: 0;
-}
 .cart-item-info { flex: 1; }
 .cart-item-info h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
 .cart-item-price { font-size: 14px; font-weight: 700; color: var(--blue-light); }
@@ -773,10 +755,6 @@ footer {
   width: 100%;
   height: 180px;
   background: linear-gradient(135deg, var(--dark3), var(--dark2));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 56px;
 }
 .sigma-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
 .sigma-card-tier {
@@ -815,4 +793,8 @@ footer {
   .builder-cta { padding: 40px 24px; }
   .builder-part-row { grid-template-columns: 1fr; }
   .part-icon { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-background-video { display: none; }
 }
